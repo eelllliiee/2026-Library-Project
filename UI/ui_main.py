@@ -48,3 +48,4 @@ if __name__ == "__main__": # if this file is run directly, then launch the app
 
     sys.exit(app.exec()) # run the app and exit when done
 
+

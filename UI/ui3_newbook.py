@@ -30,6 +30,14 @@ class NewbooksTab(QWidget):
         header_label.setObjectName("pageTitle") # set the object name for styling
         layout.addWidget(header_label) # add the header label to the layout
 
+        # select shelf ----- 
+
+        shelf_heading = QLabel("Choose a method") # what i call the option 
+        shelf_heading.setObjectName("sectionTitle") 
+        layout.addWidget(shelf_heading)
+                        
+        self.shelf_layout = QHBoxLayout() # layout 
+
         # add book method ----- 
 
         method_heading = QLabel("Choose a method") # what i call the option 

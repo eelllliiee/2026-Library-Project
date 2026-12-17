@@ -101,7 +101,7 @@ class HomeTab(QWidget):
         stats_layout = QGridLayout() # make the layout for the stats cards
         stats_layout.addWidget(self.create_stat_card("Shelves", "0"), 0, 0) # add the total books card
         stats_layout.addWidget(self.create_stat_card("Books", "0"), 0, 1) # add the total books card
-        stats_layout.addWidget(self.create_stat_card("Books about Napoleon", "0"), 0, 2) # add the total books card
+        stats_layout.addWidget(self.create_stat_card("Books about INSERT TOPIC", "0"), 0, 2) # add the total books card
 
         layout.addLayout(stats_layout) # add the stats layout to the main layout
 
