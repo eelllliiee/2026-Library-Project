@@ -12,6 +12,14 @@ from PySide6.QtWidgets import (
     QMessageBox
 )
 
+from PySide6.QtCore import Qt
+
+import sys 
+from pathlib import Path 
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import database
+
 
 # make the main window 
 # what does this part do? it actually makes the window 
@@ -32,7 +40,7 @@ class HomeTab(QWidget):
         layout = QVBoxLayout(card) # make the layout for the card
 
         title_label = QLabel(title) # make the title label  
-        title_value_label = QLabel(value) # make the value label
+        title_value_label = QLabel(str(value)) # make the value label
 
         title_label.setObjectName("statTitle") # set the object name for styling
         title_value_label.setObjectName("statValue") # set the object name for styling
@@ -42,45 +50,7 @@ class HomeTab(QWidget):
 
         card.setLayout(layout) 
 
-        return card # return the card
-
-    def add_shelf(self):
-
-        name, accepted = QInputDialog.getText(
-            self,
-            "Add Shelf",
-            "Enter shelf name:"
-        )
-
-        if accepted and name.strip():
-
-            self.shelf_list.addItem(name.strip())
-
-    def delete_shelf(self):
-
-        selected_item = self.shelf_list.currentItem() # get shelf 
-
-        if selected_item is None: 
-            QMessageBox.warning(
-                self,
-                "No shelf selected",
-                "Please select a shelf to delete."
-            )
-            return
-
-        # Ask for confirmation
-        reply = QMessageBox.question(
-            self,
-            "Delete shelf",
-            f"Are you sure you want to delete '{selected_item.text()}'?",
-            QMessageBox.Yes | QMessageBox.No
-        )
-
-        # Delete if user confirms
-        if reply == QMessageBox.Yes:
-
-            row = self.shelf_list.row(selected_item)
-            self.shelf_list.takeItem(row)
+        return card, title_value_label # return the card
 
 
     # define the function to set up the home tab
@@ -99,9 +69,20 @@ class HomeTab(QWidget):
 
         # add stats cards 
         stats_layout = QGridLayout() # make the layout for the stats cards
-        stats_layout.addWidget(self.create_stat_card("Shelves", "0"), 0, 0) # add the total books card
-        stats_layout.addWidget(self.create_stat_card("Books", "0"), 0, 1) # add the total books card
-        stats_layout.addWidget(self.create_stat_card("Books about INSERT TOPIC", "0"), 0, 2) # add the total books card
+
+        self.shelves_card, self.shelves_value = self.create_stat_card(
+            "Shelves", 0
+        )
+        self.books_card, self.books_value = self.create_stat_card(
+            "Books", 0
+        )
+        self.topic_card, self.topic_value = self.create_stat_card(
+            "Books about INSERT TOPIC", 0
+        )
+
+        stats_layout.addWidget(self.shelves_card)
+        stats_layout.addWidget(self.books_card)
+        stats_layout.addWidget(self.topic_card)
 
         layout.addLayout(stats_layout) # add the stats layout to the main layout
 
@@ -113,11 +94,6 @@ class HomeTab(QWidget):
 
         # shelf list 
         self.shelf_list = QListWidget()
-        self.shelf_list.addItems([ # example content 
-            "Living Room       |       42 books",
-            "Office             |       86 books",
-            "Bedroom            |       35 books",
-            ])
 
         layout.addWidget(self.shelf_list)
 
@@ -131,4 +107,72 @@ class HomeTab(QWidget):
         layout.addWidget(self.delete_shelf_button) # add button
         self.delete_shelf_button.clicked.connect(self.delete_shelf) # make usable 
 
+        self.refresh_home() # adjust with table info
+
+    def refresh_home(self):
+
+        self.shelf_list.clear() # clear fake shelves 
+        shelves = database.get_shelves() # actually fill w db content 
+
+        for shelf in shelves: # for each shelf get book count 
+
+            book_count = database.get_shelf_book_count(shelf["id"])
+            self.shelf_list.addItem(
+                f"{shelf['name']}       |       {book_count} books"
+            ) # say name and number of books 
+
+            item = self.shelf_list.item(self.shelf_list.count() - 1)
+            item.setData(Qt.UserRole, shelf["id"])       
+
+        
+         
+        self.shelves_value.setText(str(len(shelves)))
+        self.books_value.setText(str(database.get_book_count()))
+
+    def add_shelf(self): # add a new shelf 
+
+        shelf_name, ok = QInputDialog.getText(
+            self,
+            "Add Shelf",
+            "Enter shelf name:"
+        ) # suggested text 
+
+        if ok and shelf_name.strip(): # if all is well 
+            try:
+                database.add_shelf(shelf_name) # add shelf 
+            except Exception:
+                QMessageBox.warning(
+                    self,
+                    "Error",
+                    "This shelf already exists or could not be added."
+                )
+            self.refresh_home()
+
+    def delete_shelf(self):
+
+        item = self.shelf_list.currentItem()
+
+        if item is None: # if no shelf selected cannot delete 
+            QMessageBox.warning(
+                self,
+                "No selection",
+                "Please select a shelf first."
+            )
+            return
+
+        shelf_id = item.data(Qt.UserRole)
+
+        reply = QMessageBox.question(
+            self,
+            "Delete Shelf",
+            "Are you sure you want to delete this shelf?\n"
+            "Books on this shelf will remain in your catalogue "
+            "but become unassigned.",
+            QMessageBox.Yes | QMessageBox.No,
+            QMessageBox.No
+        )
+
+        if reply == QMessageBox.Yes:
+            database.delete_shelf(shelf_id)
+            self.refresh_home()
 

@@ -1,0 +1,450 @@
+/* =========================================================
+   LIBRARY APP — SHARED THEME
+   Palette:
+   Cream      #FFFAE3
+   Mauve      #A690A4
+   Soft blue  #B8D0E0
+   Burgundy   #5A0001
+   Navy       #111D4A
+   ========================================================= */
+
+
+/* -------------------- GLOBAL -------------------- */
+
+QWidget {
+    background-color: #FFFAE3;
+    color: #111D4A;
+    font-family: "Segoe UI";
+    font-size: 14px;
+}
+
+QLabel {
+    background-color: transparent;
+    color: #111D4A;
+}
+
+QToolTip {
+    background-color: #111D4A;
+    color: #FFFAE3;
+    border: 1px solid #A690A4;
+    padding: 5px;
+}
+
+
+/* -------------------- PAGE AND SECTION HEADINGS -------------------- */
+
+QLabel#pageTitle {
+    color: #111D4A;
+    font-size: 28px;
+    font-weight: 700;
+    padding: 12px 4px;
+}
+
+QLabel#sectionTitle {
+    color: #5A0001;
+    font-size: 20px;
+    font-weight: 700;
+    padding: 10px 4px 5px 4px;
+}
+
+QLabel#subsectionTitle {
+    color: #111D4A;
+    font-size: 17px;
+    font-weight: 700;
+    padding: 7px 4px;
+}
+
+
+/* -------------------- BUTTONS -------------------- */
+
+QPushButton {
+    background-color: #111D4A;
+    color: #FFFAE3;
+    border: 1px solid #111D4A;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+QPushButton:hover {
+    background-color: #A690A4;
+    color: #111D4A;
+    border-color: #A690A4;
+}
+
+QPushButton:pressed {
+    background-color: #5A0001;
+    color: #FFFAE3;
+    border-color: #5A0001;
+}
+
+QPushButton:disabled {
+    background-color: #B8D0E0;
+    color: #756B78;
+    border-color: #B8D0E0;
+}
+
+/* Shelf filters: assign these object names in Python:
+   CatalogueTab buttons: shelfFilterButton
+   NewbooksTab buttons: shelfChoiceButton
+*/
+QPushButton#shelfFilterButton,
+QPushButton#shelfChoiceButton {
+    background-color: #B8D0E0;
+    color: #111D4A;
+    border: 1px solid #A690A4;
+    border-radius: 8px;
+    padding: 9px 16px;
+}
+
+QPushButton#shelfFilterButton:hover,
+QPushButton#shelfChoiceButton:hover {
+    background-color: #A690A4;
+    color: #111D4A;
+}
+
+QPushButton#shelfFilterButton:checked,
+QPushButton#shelfChoiceButton:checked {
+    background-color: #5A0001;
+    color: #FFFAE3;
+    border: 1px solid #5A0001;
+}
+
+QPushButton#shelfFilterButton:checked:hover,
+QPushButton#shelfChoiceButton:checked:hover {
+    background-color: #A690A4;
+    color: #111D4A;
+}
+
+
+/* -------------------- INPUT FIELDS -------------------- */
+
+QLineEdit {
+    background-color: #FFFFFF;
+    color: #111D4A;
+    border: 1px solid #A690A4;
+    border-radius: 8px;
+    padding: 9px 11px;
+    selection-background-color: #A690A4;
+    selection-color: #111D4A;
+}
+
+QLineEdit:focus {
+    border: 2px solid #5A0001;
+}
+
+QLineEdit:disabled {
+    background-color: #B8D0E0;
+    color: #756B78;
+}
+
+QLineEdit::placeholder {
+    color: #827487;
+}
+
+
+/* -------------------- HOME PAGE: STAT CARDS -------------------- */
+
+QFrame#statCard {
+    background-color: #B8D0E0;
+    border: 1px solid #A690A4;
+    border-radius: 12px;
+}
+
+QLabel#statTitle {
+    background-color: transparent;
+    color: #111D4A;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+QLabel#statValue {
+    background-color: transparent;
+    color: #5A0001;
+    font-size: 30px;
+    font-weight: 700;
+    padding-top: 4px;
+}
+
+
+/* -------------------- LIST WIDGETS: SHELVES -------------------- */
+
+QListWidget {
+    background-color: #FFFFFF;
+    color: #111D4A;
+    border: 1px solid #A690A4;
+    border-radius: 10px;
+    padding: 7px;
+    outline: none;
+}
+
+QListWidget::item {
+    background-color: #FFFAE3;
+    border-radius: 6px;
+    padding: 10px;
+    margin: 2px;
+}
+
+QListWidget::item:hover {
+    background-color: #B8D0E0;
+}
+
+QListWidget::item:selected {
+    background-color: #A690A4;
+    color: #111D4A;
+}
+
+
+/* -------------------- TABLES: CATALOGUE AND NEW BOOKS -------------------- */
+
+QTableWidget {
+    background-color: #FFFFFF;
+    alternate-background-color: #FFFAE3;
+    color: #111D4A;
+    border: 1px solid #A690A4;
+    border-radius: 10px;
+    gridline-color: #E5DCE5;
+    selection-background-color: #A690A4;
+    selection-color: #111D4A;
+    outline: none;
+    padding: 4px;
+}
+
+QTableWidget::item {
+    padding: 8px;
+    border-bottom: 1px solid #E5DCE5;
+}
+
+QTableWidget::item:hover {
+    background-color: #B8D0E0;
+    color: #111D4A;
+}
+
+QTableWidget::item:selected {
+    background-color: #A690A4;
+    color: #111D4A;
+}
+
+QHeaderView::section {
+    background-color: #111D4A;
+    color: #FFFAE3;
+    padding: 10px 8px;
+    border: none;
+    border-right: 1px solid #A690A4;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+QHeaderView::section:hover {
+    background-color: #5A0001;
+}
+
+
+/* -------------------- CATALOGUE PAGE -------------------- */
+
+QLabel#countLabel {
+    color: #A690A4;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px;
+}
+
+/* Date range controls */
+QDateEdit {
+    background-color: #B8D0E0;
+    color: #111D4A;
+    border: 1px solid #A690A4;
+    border-radius: 7px;
+    padding: 7px 8px;
+    min-width: 105px;
+}
+
+QDateEdit:focus {
+    border: 2px solid #5A0001;
+}
+
+QDateEdit::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 24px;
+    border-left: 1px solid #A690A4;
+    border-top-right-radius: 6px;
+    border-bottom-right-radius: 6px;
+}
+
+QCalendarWidget QWidget {
+    background-color: #FFFAE3;
+    color: #111D4A;
+}
+
+QCalendarWidget QToolButton {
+    background-color: #111D4A;
+    color: #FFFAE3;
+    border-radius: 5px;
+    padding: 5px;
+}
+
+QCalendarWidget QMenu {
+    background-color: #FFFAE3;
+    color: #111D4A;
+}
+
+QCalendarWidget QSpinBox {
+    background-color: #FFFFFF;
+    color: #111D4A;
+    border: 1px solid #A690A4;
+    border-radius: 4px;
+    padding: 3px;
+}
+
+QCalendarWidget QAbstractItemView {
+    background-color: #FFFFFF;
+    color: #111D4A;
+    selection-background-color: #A690A4;
+    selection-color: #111D4A;
+}
+
+
+/* -------------------- NEW BOOKS PAGE -------------------- */
+
+/* Voice recording */
+QPushButton#recordButton {
+    background-color: #5A0001;
+    color: #FFFAE3;
+    border: 1px solid #5A0001;
+    border-radius: 10px;
+    padding: 13px 15px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+QPushButton#recordButton:hover {
+    background-color: #A690A4;
+    color: #111D4A;
+    border-color: #A690A4;
+}
+
+QLabel#recordingIndicator {
+    background-color: transparent;
+    color: #A690A4;
+    font-size: 26px;
+    font-weight: 700;
+    padding: 7px;
+}
+
+/* Manual entry */
+QPushButton#addBookButton {
+    background-color: #111D4A;
+    color: #FFFAE3;
+}
+
+QPushButton#addBookButton:hover {
+    background-color: #A690A4;
+    color: #111D4A;
+}
+
+/* Pending-book actions */
+QPushButton#deleteButton {
+    background-color: #5A0001;
+    color: #FFFAE3;
+    border-color: #5A0001;
+}
+
+QPushButton#deleteButton:hover {
+    background-color: #A690A4;
+    color: #111D4A;
+    border-color: #A690A4;
+}
+
+QPushButton#clearButton {
+    background-color: #A690A4;
+    color: #111D4A;
+    border-color: #A690A4;
+}
+
+QPushButton#clearButton:hover {
+    background-color: #B8D0E0;
+    color: #111D4A;
+    border-color: #B8D0E0;
+}
+
+QPushButton#commitButton {
+    background-color: #111D4A;
+    color: #FFFAE3;
+}
+
+QPushButton#commitButton:hover {
+    background-color: #5A0001;
+    color: #FFFAE3;
+}
+
+
+/* -------------------- DIALOGS -------------------- */
+
+QDialog, QMessageBox, QInputDialog {
+    background-color: #FFFAE3;
+    color: #111D4A;
+}
+
+QMessageBox QLabel,
+QInputDialog QLabel,
+QDialog QLabel {
+    background-color: transparent;
+    color: #111D4A;
+}
+
+QMessageBox QPushButton,
+QDialog QPushButton,
+QInputDialog QPushButton {
+    min-width: 75px;
+}
+
+
+/* -------------------- SCROLLBARS -------------------- */
+
+QScrollBar:vertical {
+    background-color: #FFFAE3;
+    width: 10px;
+    margin: 0;
+    border: none;
+}
+
+QScrollBar::handle:vertical {
+    background-color: #A690A4;
+    border-radius: 5px;
+    min-height: 25px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background-color: #5A0001;
+}
+
+QScrollBar::add-line:vertical,
+QScrollBar::sub-line:vertical {
+    height: 0;
+    border: none;
+}
+
+QScrollBar:horizontal {
+    background-color: #FFFAE3;
+    height: 10px;
+    margin: 0;
+    border: none;
+}
+
+QScrollBar::handle:horizontal {
+    background-color: #A690A4;
+    border-radius: 5px;
+    min-width: 25px;
+}
+
+QScrollBar::handle:horizontal:hover {
+    background-color: #5A0001;
+}
+
+QScrollBar::add-line:horizontal,
+QScrollBar::sub-line:horizontal {
+    width: 0;
+    border: none;
+}
